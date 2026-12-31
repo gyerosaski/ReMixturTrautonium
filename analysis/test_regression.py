@@ -10,9 +10,8 @@ brzmienie i stabilnosc FS przy kolejnych zmianach w gen_core.genexpr:
 
 Model DSP pochodzi z fs_reference.py (probka po probce, 1:1 z gen_core.genexpr).
 
-Uruchomienie:
+Uruchomienie (z katalogu repo ReMixturTrautonium):
     python analysis/test_regression.py
-    python devices/ReMixturTrautonium/analysis/test_regression.py
 """
 from __future__ import annotations
 

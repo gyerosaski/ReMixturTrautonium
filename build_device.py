@@ -29,7 +29,7 @@ UI w stylu natywnych urzadzen Live 12:
 
 Uruchomienie (z dowolnego katalogu):
     python build_device.py
-Wynik (obok skryptu, devices/ReMixturTrautonium/):
+Wynik (obok skryptu, w katalogu repo ReMixturTrautonium):
     ReMixturTrautonium.amxd  oraz  ReMixturTrautonium.maxpat
 """
 import json

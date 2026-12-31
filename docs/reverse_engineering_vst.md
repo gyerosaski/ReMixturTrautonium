@@ -1,6 +1,6 @@
 # Reverse engineering wzorca VST Neumixturtrautonium — kluczowe ustalenia
 
-**Dokument:** `devices/ReMixturTrautonium/docs/reverse_engineering_vst.md`  
+**Dokument:** `docs/reverse_engineering_vst.md`  
 **Dotyczy:** wtyczki **Neumixturtrautonium** (Rick Jelliffe, 2005; SynthEdit 1.x, VST 2, 32-bit) —
 wzorca architektury i parametrów dla ReMixturTrautonium.  
 **Zakres:** scalone najważniejsze wyniki etapów A i B. Pełne raporty i dane źródłowe znajdują się

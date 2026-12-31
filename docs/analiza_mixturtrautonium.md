@@ -1,6 +1,6 @@
 # Mixturtrautonium Oskara Sali a ReMixturTrautonium (Max for Live) — analiza porównawcza
 
-**Dokument:** `devices/ReMixturTrautonium/docs/analiza_mixturtrautonium.md`  
+**Dokument:** `docs/analiza_mixturtrautonium.md`  
 **Data:** 2026-12-28  
 **Data:** 2026-12-28 (dopiska v1.2: 2026-12-29)  
 **Dotyczy:** ReMixturTrautonium v1.2 (sekcje 3.2–3.3 i część tabel 4.1–4.2 zachowują opis v0.9/v1.1 jako tło porównawcze, z krótkimi dopiskami o v1.2; aktualny stan parametrów i funkcji opisuje [`../README.md`](../README.md), zmiany v1.2 — [`changelog_v1.2.md`](changelog_v1.2.md), a kluczowe ustalenia reverse engineeringu wzorca VST — [`reverse_engineering_vst.md`](reverse_engineering_vst.md))  
@@ -364,14 +364,14 @@ Jeśli priorytetem jest zbliżenie do oryginału historycznego:
    <https://doepfer.de/traut/traut_e.htm>
 6. **US Patent 2,740,892, Oskar Sala, „Synchronizing system for electrical musical instruments”** (zgłoszenie 22.07.1952, przyznanie 1956) — synchronizacja tyratronowych oscylatorów relaksacyjnych, lampa odwracająca fazę i kompensacja amplitudy, stosunki podziału.  
    <https://patents.google.com/patent/US2740892A/en>
-7. **Źródła repozytorium `m4l-devices`:**  
-   - `devices/ReMixturTrautonium/README.md` — opis urządzenia v1.2, parametrów, ograniczeń i historii wzorca VST;
-   - `devices/ReMixturTrautonium/docs/changelog_v1.2.md` — zmiany v1.2 (Etapy 1–3) i zgodność v1.1 → v1.2;
-   - `devices/ReMixturTrautonium/gen_core.genexpr` — rdzeń DSP v1.2 (wzory, oscylatory, filtry 2× OS, obwiednie, efekt, MPE/zegar/FS Mod);
-   - `devices/ReMixturTrautonium/build_device.py` — definicje parametrów, routing, taby, walidacja;
-   - `devices/ReMixturTrautonium/poly_voices.js`, `osmose_mpe.js` — alokacja głosów i parser MPE/CC (od v1.2 ekspresja per głos);
-   - `devices/ReMixturTrautonium/analysis/stageA_report.md` — analiza grafu Neumixturtrautonium VST i tabela „wzorzec VST vs device v0.9”;
-   - `devices/ReMixturTrautonium/analysis/stageB_report.md` + `sem_findings.json` — deasemblacja SEM i modułów DLL wzorca VST;
-   - `devices/ReMixturTrautonium/docs/reverse_engineering_vst.md` — scalone kluczowe ustalenia reverse engineeringu i mapa różnic wobec v1.2.
+7. **Źródła repozytorium ReMixturTrautonium** (ścieżki względem katalogu repo; w hubie `m4l-devices` poprzedzone `devices/ReMixturTrautonium/`):  
+   - `README.md` — opis urządzenia v1.2, parametrów, ograniczeń i historii wzorca VST;
+   - `docs/changelog_v1.2.md` — zmiany v1.2 (Etapy 1–3) i zgodność v1.1 → v1.2;
+   - `gen_core.genexpr` — rdzeń DSP v1.2 (wzory, oscylatory, filtry 2× OS, obwiednie, efekt, MPE/zegar/FS Mod);
+   - `build_device.py` — definicje parametrów, routing, taby, walidacja;
+   - `poly_voices.js`, `osmose_mpe.js` — alokacja głosów i parser MPE/CC (od v1.2 ekspresja per głos);
+   - `analysis/stageA_report.md` — analiza grafu Neumixturtrautonium VST i tabela „wzorzec VST vs device v0.9”;
+   - `analysis/stageB_report.md` + `sem_findings.json` — deasemblacja SEM i modułów DLL wzorca VST;
+   - `docs/reverse_engineering_vst.md` — scalone kluczowe ustalenia reverse engineeringu i mapa różnic wobec v1.2.
 8. **trautonium.de (Jürgen Hiller), „Geschichte des Trautoniums: Das Mixturtrautonium”** — datowanie 1948–1952, późniejsze rozszerzenia o Schlagwerk, szum i układy perkusyjne, zasada czterech subharmonicznych, ekspozycja w Deutsches Museum Bonn.  
    <https://trautonium.de/history5.htm>

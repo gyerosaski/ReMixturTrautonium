@@ -1,6 +1,6 @@
 # Etap 1 — oscylatory i barwa (v1.2): projekt i testy
 
-**Dokument:** `devices/ReMixturTrautonium/analysis/osc_design.md`
+**Dokument:** `analysis/osc_design.md`
 **Data:** 2026-12-29
 **Dotyczy:** `gen_core.genexpr`, `build_device.py`, `remixturtrautonium_ui.js`, `analysis/osc_reference.py`
 **Status:** wdrożone offline (build + audyt + testy referencyjne PASS); weryfikacja w Live — do zrobienia (patrz §8).

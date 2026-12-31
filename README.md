@@ -1,5 +1,10 @@
 # ReMixturTrautonium (v1.2 — oscylatory i barwa, filtry SVF, MPE/zegar ADSR/FS Mod)
 
+> Repozytorium device'a: [`gyerosaski/ReMixturTrautonium`](https://github.com/gyerosaski/ReMixturTrautonium).
+> W hubie [`m4l-devices`](https://github.com/gyerosaski/m4l-devices) ten folder jest submodułem
+> `devices/ReMixturTrautonium`; wspólne konwencje (nowe device'y, build/testy):
+> [README huba](https://github.com/gyerosaski/m4l-devices#readme).
+
 **ReMixturTrautonium to nowy instrument Max for Live** (`.amxd`, chunk `iiii`) zbudowany na
 ideach i rozwiązaniach zaczerpniętych z trzech grup źródeł:
 
@@ -284,7 +289,16 @@ Wszystkie kontrolki mają polskie `annotation_name` + `annotation` (Info View), 
 Przebudowa:
 
 ```powershell
-python devices\ReMixturTrautonium\build_device.py
+# w katalogu repo ReMixturTrautonium
+python build_device.py
+# weryfikacja offline (z katalogu repo):
+python analysis\test_regression.py
+python analysis\test_filters.py
+python analysis\test_stage3.py
+node test_mpe_clock.js
+# w hubie m4l-devices (zainicjowane submoduły):
+python tools\build_all.py ReMixturTrautonium
+python tools\test_all.py ReMixturTrautonium
 ```
 
 Po buildzie skopiuj `ReMixturTrautonium.amxd`, `remixturtrautonium_ui.js`, `osmose_mpe.js`,

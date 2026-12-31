@@ -1,6 +1,6 @@
 # Plan implementacji: frequency shifter SSB zamiast pitch shiftera
 
-**Dokument:** `devices/ReMixturTrautonium/docs/plan_frequency_shifter_ssb.md`  
+**Dokument:** `docs/plan_frequency_shifter_ssb.md`  
 **Data:** 2026-12-28 (plan), weryfikacja i wydanie: 2026-12-29  
 **Status:** wdrożone w v1.1; checklisty w §6 wypełnione (testy audio w Live wykonane 2026-12-29); otwarty tylko bezpośredni zrzut UI przy 125%. **Notka v1.2 (Etap 3):** dodano opcjonalną zewnętrzną modulację frequency shiftera — `FS Mod` (0–1000 Hz) + `Źr. FS Mod` na stronie S/R (Osmose Press/Slide, Mod Wheel, Breath, Foot pedal, Expression, CC16–CC19; bez Velocity); wartość źródła × FS Mod jest dodawana do `Shift`/Δf (globalnie, przed clampem −5000…+3000 Hz). Plan bazowego toru SSB i wyniki pomiarów w `analysis/fs_design.md` pozostają bez zmian; 125% nadal otwarte.  
 **Dotyczy:** ReMixturTrautonium v1.0 → v1.1 (`gen_core.genexpr`, `build_device.py`, `remixturtrautonium_ui.js`, `factory_presets.json`); notka v1.2 dotyczy `fsmod`/`fsmodsrc` (`build_device.py`, `remixturtrautonium_ui.js`, `gen_core.genexpr`, presety bez zmian)
@@ -123,7 +123,7 @@ Zachowujemy 5 diali w istniejącym panelu (pozycje `DIAL_R2`: 708, 752, 796, 840
 
 ## 5. Zmiany w plikach
 
-### 5.1. `devices/ReMixturTrautonium/gen_core.genexpr`
+### 5.1. `gen_core.genexpr`
 
 1. Usunąć z nagłówka/sekcji 0: `History psph`, `History psmph`, `Delay psdL(8192)`, `Delay psdR(8192)`.
 2. Usunąć sekcję `// --- 6. Pitch shifter` (całość: `psph`, `psmph`, `Wps`, `dl1/dl2`, `wps1/wps2`, `psdL/psdR`, `wetw`, `Lf/Rf`).
@@ -138,7 +138,7 @@ Zachowujemy 5 diali w istniejącym panelu (pozycje `DIAL_R2`: 708, 752, 796, 840
 4. Zaktualizować nagłówek pliku („frequency shifter SSB” zamiast „pitch shifter w układzie Delay + rampy + X-Mix”).
 5. **Uwaga na kompilację `genexpr`:** wszystkie zmienne muszą być zadeklarowane/nadane przed użyciem w gałęziach `if`; unikać nazw kolidujących z istniejącymi (`fr1`, `retrig`, itp.); nie używać `samplerate~` ani nowszych API (ograniczenia z root README).
 
-### 5.2. `devices/ReMixturTrautonium/build_device.py`
+### 5.2. `build_device.py`
 
 1. `DIAL_R2`: zamienić klucze `psamt`, `psmix`, `psmod`, `pspm`, `psfreq` na `fshift`, `ffine`, `fmix`, `fmod`, `frate` na tych samych pozycjach (708, 752, 796, 840, 884).
 2. `ROW2_DEFS`: zastąpić 5 wpisów nowymi definicjami z tabeli w sekcji 4 (long/short, min/max, init, fmt, title, body). Dodać nowe formaty w `fmt` (np. `hz_signed`, `hz_signed1`, `pct`, `hz_int`, `hz2`).
@@ -150,7 +150,7 @@ Zachowujemy 5 diali w istniejącym panelu (pozycje `DIAL_R2`: 708, 752, 796, 840
 4. `FACTORY_FILE` / ładowanie presetów: upewnić się, że brak `ps*` w JSON nie wywołuje błędów; jeśli presety mają jawnie ustawiać shifter w bypassie, można dodać nowe klucze z wartościami domyślnymi (decyzja: **nie dodawać** — brak wpisu zostawia bieżący stan, a start jest bypassem).
 5. `build_device.py` buduje `.maxpat`/`.amxd` — po zmianach uruchomić `python build_device.py` i sprawdzić walidację.
 
-### 5.3. `devices/ReMixturTrautonium/remixturtrautonium_ui.js`
+### 5.3. `remixturtrautonium_ui.js`
 
 1. `P`: usunąć `psamt`, `psmix`, `psmod`, `pspm`, `psfreq`; dodać `fshift: 0`, `ffine: 0`, `fmix: 0`, `fmod: 0`, `frate: 0.5`.
 2. `ACC`: przypisać `C_SILVER` nowym kluczom.
@@ -166,7 +166,7 @@ Zachowujemy 5 diali w istniejącym panelu (pozycje `DIAL_R2`: 708, 752, 796, 840
 7. Funkcje setterów na końcu (dawniej `psamt()`…`psfreq()`): `function fshift(v) { setParam("fshift", v); }` itd.
 8. Sprawdzić wszystkie wystąpienia `ps*` i `Pitch shifter` w pliku (`grep`); UI nie może odwoływać się do usuniętych parametrów.
 
-### 5.4. `devices/ReMixturTrautonium/factory_presets.json`
+### 5.4. `factory_presets.json`
 
 - Usunąć `psamt`, `psmix`, `psmod`, `pspm`, `psfreq` z każdego z 16 obiektów (80 wpisów).
 - Nie mapować starych wartości na nowe (to inny efekt); po wczytaniu presetu fabrycznego frequency shifter pozostaje w bieżącym stanie (domyślnie bypass).
@@ -190,7 +190,7 @@ Zachowujemy 5 diali w istniejącym panelu (pozycje `DIAL_R2`: 708, 752, 796, 840
 
 ### Etap 1 — prototyp referencyjny i projekt sieci 90°
 
-- [x] Napisać skrypt referencyjny w Pythonie (np. `devices/ReMixturTrautonium/analysis/fs_reference.py`, nieładowany do urządzenia):
+- [x] Napisać skrypt referencyjny w Pythonie (np. `analysis/fs_reference.py`, nieładowany do urządzenia):
   - model all-pass I/Q, modulator `I·cos − Q·sin`, LPF, wygładzanie, LFO;
   - generator współczynników all-pass dla 44,1/48/88,2/96/192 kHz (optymalizacja różnicy fazy do 90° w 20 Hz–16 kHz; minimalizacja błędu w pasmie 30 Hz–16 kHz);
   - testy: sinus 1 kHz + 200 Hz → 1,2 kHz (niepożądana wstęga ≤ −30 dB), −200 Hz → 800 Hz; odbicie: 1 kHz przy −1200 Hz → 200 Hz i 400 Hz → 800 Hz; 200/400 Hz + 400 Hz → 600/800 Hz; brak DC; pomiar opóźnienia grupowego.
@@ -212,9 +212,9 @@ Zachowujemy 5 diali w istniejącym panelu (pozycje `DIAL_R2`: 708, 752, 796, 840
 - [x] Zaktualizować `build_device.py` (`DIAL_R2`, `ROW2_DEFS`, formaty, `validate()`, opis, komunikat).
 - [x] Zaktualizować `remixturtrautonium_ui.js` (`P`, `ACC`, `CAP`, `fmt`, panel, `KEYS_R2`, settery).
 - [x] Usunąć `ps*` z `factory_presets.json`.
-- [x] `python devices\ReMixturTrautonium\build_device.py` — walidacja i build `.amxd`/`.maxpat`.
+- [x] `python build_device.py` — walidacja i build `.amxd`/`.maxpat`.
 - [x] Uruchomić audyt urządzenia (jeśli dostępny `audit_amxd.py`) — potwierdzić 83 parametry, 83 kontrolki, 83/83 polskie adnotacje; sprawdzić, że brak `ps*` w parametrach i presetach. — 25/25 PASS.
-- [x] Sprawdzić brak martwych odwołań: `rg -n "psamt|psmix|psmod|pspm|psfreq|Pitch shifter" devices/ReMixturTrautonium` (poza wpisami historycznymi w `analysis/` i opisie planu/README o zmianie). — pozostały tylko asercje walidacyjne w `build_device.py`.
+- [x] Sprawdzić brak martwych odwołań: `rg -n "psamt|psmix|psmod|pspm|psfreq|Pitch shifter" .` (poza wpisami historycznymi w `analysis/` i opisie planu/README o zmianie). — pozostały tylko asercje walidacyjne w `build_device.py`.
 
 ### Etap 4 — weryfikacja
 
@@ -279,7 +279,7 @@ Zachowujemy 5 diali w istniejącym panelu (pozycje `DIAL_R2`: 708, 752, 796, 840
 
 - [`analiza_mixturtrautonium.md`](analiza_mixturtrautonium.md) — §4.5: porównanie frequency shiftera Sali z „Pitch Shifterem” w VST Neumixturtrautonium; §4.4: sugestie dalszych prac.
 - Peter Donhauser, *Oskar Sala als Instrumentenbauer. Ein Leben für das Trautonium*, Deutsches Museum Studies 11, 2022 — rozdz. 8.5 i aneks A1.1 (frequency shifter Sali: podwójna heterodynacja, filtr kwarcowy, zakres −5…+3 kHz).
-- `devices/ReMixturTrautonium/gen_core.genexpr` — tor frequency shiftera SSB (sekcja 6: para I/Q all-pass) i sekcja wyjścia (sekcja 7).
-- `devices/ReMixturTrautonium/build_device.py` — definicje parametrów, `DIAL_R2`, `ROW2_DEFS`, walidacja, presety fabryczne.
-- `devices/ReMixturTrautonium/remixturtrautonium_ui.js` — panel R2, formatowanie wartości, settery.
-- `devices/ReMixturTrautonium/README.md` — v1.2 (wcześniej v1.1), parametry, weryfikacja i ograniczenia.
+- `gen_core.genexpr` — tor frequency shiftera SSB (sekcja 6: para I/Q all-pass) i sekcja wyjścia (sekcja 7).
+- `build_device.py` — definicje parametrów, `DIAL_R2`, `ROW2_DEFS`, walidacja, presety fabryczne.
+- `remixturtrautonium_ui.js` — panel R2, formatowanie wartości, settery.
+- `README.md` — v1.2 (wcześniej v1.1), parametry, weryfikacja i ograniczenia.
